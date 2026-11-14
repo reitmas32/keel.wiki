@@ -65,6 +65,14 @@ KEEL_ADMIN_PASSWORD=<long random password>
 | `POSTGRES_DSN` | with `postgres` | `postgres://user:password@host:5432/db` |
 | `KEEL_API_AUTH` | no (`optional`) | `required`: the whole API (except `/health` and `/ci-result`) needs a token |
 | `KEEL_ANONYMOUS_ROLE` | no (`deployer`) | Role of calls without a token: `none`, `viewer`, `publisher` or `deployer` |
+| `KEEL_TIMEZONE` | no (`UTC`) | IANA time zone the admin suggests for freeze windows |
+| `KEEL_APPROVAL_EXPIRY_MINUTES` | no (1440) | Minutes a deploy waits for its approval before it is `expired` |
+| `KEEL_PUBLIC_URL` | no | keel's public URL, for links in notifications |
+| `KEEL_SLACK_WEBHOOK_URL` · `KEEL_DISCORD_WEBHOOK_URL` · `KEEL_WEBHOOK_URL` | no | Notification channels from the environment (secrets). See [[Deploy Safeguards|Deploy-Safeguards]] |
+| `KEEL_WEBHOOK_SECRET` | no | Signs `KEEL_WEBHOOK_URL`'s body (`X-Keel-Signature`) |
+| `KEEL_NOTIFY_EVENTS` | no (all) | Comma-separated events for the environment channels |
+| `KEEL_METRICS_TOKEN` | no | Turns on `GET /api/metrics` and is the bearer token it asks for (16+ characters) |
+| `KEEL_LOG_FORMAT` · `KEEL_LOG_LEVEL` | no (`json`, `info`) | Log format (`json` or `text`) and level |
 
 If a required variable is missing, the compose deploy fails showing its description. To generate the password: `openssl rand -base64 24`. See [[Admin and Roles|Admin-and-Roles]] for `KEEL_API_AUTH` and `KEEL_ANONYMOUS_ROLE`.
 
