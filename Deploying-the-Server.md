@@ -73,6 +73,8 @@ KEEL_ADMIN_PASSWORD=<long random password>
 | `KEEL_NOTIFY_EVENTS` | no (all) | Comma-separated events for the environment channels |
 | `KEEL_METRICS_TOKEN` | no | Turns on `GET /api/metrics` and is the bearer token it asks for (16+ characters) |
 | `KEEL_LOG_FORMAT` · `KEEL_LOG_LEVEL` | no (`json`, `info`) | Log format (`json` or `text`) and level |
+| `ACCOUNTS_URL` · `ACCOUNTS_PUBLISHABLE_KEY` · `ACCOUNTS_APP_ID` | no (all three or none) | Admin sign-in with Foundathyon Accounts (v0.11.0). See [[Admin and Roles|Admin-and-Roles]] |
+| `ACCOUNTS_ISSUER` | no (`foundathyon-accounts`) | `iss` of Accounts' tokens |
 
 If a required variable is missing, the compose deploy fails showing its description. To generate the password: `openssl rand -base64 24`. See [[Admin and Roles|Admin-and-Roles]] for `KEEL_API_AUTH` and `KEEL_ANONYMOUS_ROLE`.
 

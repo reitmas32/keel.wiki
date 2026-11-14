@@ -11,6 +11,22 @@ El admin es la interfaz web del servidor keel, en la raíz del dominio (`https:/
 3. Cada quien crea su token en **Tokens de API** y ejecuta `keel login` en su propia terminal (keel pide el token sin eco).
 4. Cuando todos tengan token, define `KEEL_API_AUTH=required` en el servidor (ver abajo).
 
+## Entrar con Foundathyon Accounts
+
+Desde **v0.11.0**, si defines `ACCOUNTS_URL`, `ACCOUNTS_PUBLISHABLE_KEY` y `ACCOUNTS_APP_ID` (las mismas variables que usa Helm), el login del admin acepta tu cuenta de Foundathyon Accounts:
+
+- **Contraseña**: tu email y la contraseña de Accounts.
+- **Código por correo**: escribes tu email, Accounts te manda un código y entras con él.
+
+Accounts solo confirma quién eres: para entrar tu email tiene que ser de un **miembro de keel** que no esté deshabilitado, y tu rol y permisos siguen siendo los de keel. Un miembro invitado queda activo con su primer login por Accounts (su enlace de invitación deja de funcionar). La contraseña propia de keel y `KEEL_ADMIN_PASSWORD` siguen funcionando como respaldo, también si Accounts no responde. Si tu cuenta de Accounts pide segundo factor (MFA), keel todavía no lo admite: entra con tu contraseña de keel.
+
+Para copiar las variables de otro servicio sin ver sus valores:
+
+```bash
+keel plan env-copy --from Helm/production/helm-web --to Ops/production/keel \
+  --key ACCOUNTS_URL --key ACCOUNTS_PUBLISHABLE_KEY --key ACCOUNTS_APP_ID
+```
+
 ## Secciones
 
 ### Apps
