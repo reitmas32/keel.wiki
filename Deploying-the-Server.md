@@ -2,9 +2,9 @@ Español: [[Desplegar el servidor|Desplegar-el-servidor]]
 
 # Deploying the Server
 
-keel's API, admin and worker run from **one image**, `docker.io/getfoundathyon/keel-api`, in a single container. They share a SQLite database on the `/data` volume (or a Postgres). Run **one instance per organization**.
+keel's API, admin and worker run from **one image**, `docker.io/getfoundathyon/keel-api`, in a single container, published for **linux/amd64 and linux/arm64**. They share a SQLite database on the `/data` volume (or a Postgres). Run **one instance per organization**.
 
-Current release: **v0.9.0**.
+Current release: **v0.10.0**.
 
 ## 1. Create the Compose service
 
@@ -14,7 +14,7 @@ In Dokploy: **Project → Create Service → Compose**. Name it `keel`, choose *
 services:
   keel:
     # Pinned so a redeploy never changes version on its own; bump the tag to upgrade.
-    image: docker.io/getfoundathyon/keel-api:v0.9.0
+    image: docker.io/getfoundathyon/keel-api:v0.10.0
     restart: unless-stopped
     environment:
       DOKPLOY_URL: ${DOKPLOY_URL:?URL of your Dokploy, e.g. https://dokploy.example.com}
@@ -39,7 +39,7 @@ volumes:
 
 (The repo's file has the same keys with Spanish hint messages.)
 
-- **Pinned tag** (`:v0.9.0`), not `:latest`: a redeploy never changes version unless you decide to.
+- **Pinned tag** (`:v0.10.0`), not `:latest`: a redeploy never changes version unless you decide to.
 - `keel-data` is a **named volume**: the database (apps, scopes, CI tokens, history) survives redeploys and image upgrades.
 - `expose` opens port 3000 only inside the Docker network; outside access comes from the domain in step 3. Do not publish the port with `ports`.
 
@@ -132,10 +132,12 @@ Once:
 ## Upgrading keel
 
 1. Check the [releases](https://github.com/reitmas32/keel/releases).
-2. In the Dokploy compose, change the pinned tag: `docker.io/getfoundathyon/keel-api:v0.9.0` → the new one.
+2. In the Dokploy compose, change the pinned tag: `docker.io/getfoundathyon/keel-api:v0.10.0` → the new one.
 3. Press **Deploy**.
 
 keel migrates its database on start (SQLite or Postgres); the `keel-data` volume keeps everything. For example, v0.7.0 renamed the `scopes`/`services` tables to `apps`/`scopes` without losing deploys, locks, grants, audit entries or tokens.
+
+v0.10.0 adds notifications, health check and automatic rollback, approvals, freeze windows and metrics, all off by default: upgrading doesn't change how keel behaves. See [[Deploy Safeguards|Deploy-Safeguards]] and the new variables above.
 
 Some CLI features need a recent server: creating apps and rotating tokens with `keel init` requires **v0.8.0 or later**. Keep the server current with the CLI.
 

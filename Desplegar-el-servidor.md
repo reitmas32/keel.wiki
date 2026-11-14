@@ -2,9 +2,9 @@ English: [[Deploying the Server|Deploying-the-Server]]
 
 # Desplegar el servidor
 
-La API, el admin y el worker de keel corren en **una sola imagen**, `docker.io/getfoundathyon/keel-api`, y en un solo contenedor. Comparten una base SQLite en el volumen `/data` (o un Postgres). Levanta **una instancia por organización**.
+La API, el admin y el worker de keel corren en **una sola imagen**, `docker.io/getfoundathyon/keel-api`, y en un solo contenedor. La imagen se publica para **linux/amd64 y linux/arm64**. Comparten una base SQLite en el volumen `/data` (o un Postgres). Levanta **una instancia por organización**.
 
-Release actual: **v0.9.0**.
+Release actual: **v0.10.0**.
 
 ## 1. Crea el servicio Compose
 
@@ -14,7 +14,7 @@ En Dokploy: **Project → Create Service → Compose**. Ponle de nombre `keel` y
 services:
   keel:
     # Fija la versión: un redeploy nunca cambia de versión solo; sube la tag para actualizar.
-    image: docker.io/getfoundathyon/keel-api:v0.9.0
+    image: docker.io/getfoundathyon/keel-api:v0.10.0
     restart: unless-stopped
     environment:
       DOKPLOY_URL: ${DOKPLOY_URL:?URL de tu Dokploy, p.ej. https://dokploy.example.com}
@@ -37,7 +37,7 @@ volumes:
   keel-data:
 ```
 
-- **Versión fija** (`:v0.9.0`), no `:latest`: así un redeploy no cambia de versión sin que lo decidas.
+- **Versión fija** (`:v0.10.0`), no `:latest`: así un redeploy no cambia de versión sin que lo decidas.
 - `keel-data` es un **volumen con nombre**: la base (apps, scopes, tokens de CI, historial) sobrevive a redeploys y actualizaciones de la imagen.
 - `expose` abre el puerto 3000 solo dentro de la red de Docker; el acceso desde fuera lo da el dominio del paso 3. No publiques el puerto con `ports`.
 
@@ -130,10 +130,12 @@ Una sola vez:
 ## Actualizar keel
 
 1. Mira las [releases](https://github.com/reitmas32/keel/releases).
-2. En el compose de Dokploy, cambia la tag fija: `docker.io/getfoundathyon/keel-api:v0.9.0` → la nueva.
+2. En el compose de Dokploy, cambia la tag fija: `docker.io/getfoundathyon/keel-api:v0.10.0` → la nueva.
 3. Pulsa **Deploy**.
 
 keel migra la base al arrancar (SQLite o Postgres); el volumen `keel-data` conserva todo. Por ejemplo, v0.7.0 renombró las tablas `scopes`/`services` a `apps`/`scopes` sin perder deploys, bloqueos, permisos, auditoría ni tokens.
+
+v0.10.0 añade notificaciones, health check y rollback automático, aprobaciones, ventanas de congelamiento y métricas, todo apagado por defecto: actualizar no cambia el comportamiento. Ver [[Controles de deploy|Controles-de-deploy]] y las variables nuevas arriba.
 
 Algunas funciones de la CLI necesitan un servidor reciente: crear apps y rotar tokens con `keel init` requiere **v0.8.0 o posterior**. Mantén el servidor al día con la CLI.
 

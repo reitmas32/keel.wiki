@@ -4,7 +4,7 @@
 
 **English.** keel ships versions of your repos to [Dokploy](https://dokploy.com) from the terminal, and only once GitHub CI has passed. It has two parts: the keel server (API, admin and worker in one image, `docker.io/getfoundathyon/keel-api`, one instance per organization) and the `keel` CLI, a Rust binary that creates versions, requests deploys and operates Dokploy through plans a person reviews. Secrets never go through the command line or through an agent.
 
-Versión actual del servidor / Current server release: **v0.9.0**
+Versión actual del servidor / Current server release: **v0.10.0**
 
 ## Español
 
