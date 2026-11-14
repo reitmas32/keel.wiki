@@ -4,7 +4,7 @@ Español: [[Desplegar el servidor|Desplegar-el-servidor]]
 
 keel's API, admin and worker run from **one image**, `docker.io/getfoundathyon/keel-api`, in a single container, published for **linux/amd64 and linux/arm64**. They share a SQLite database on the `/data` volume (or a Postgres). Run **one instance per organization**.
 
-Current release: **v0.11.0**.
+Current release: **v0.12.0**.
 
 ## 1. Create the Compose service
 
@@ -14,7 +14,7 @@ In Dokploy: **Project → Create Service → Compose**. Name it `keel`, choose *
 services:
   keel:
     # Pinned so a redeploy never changes version on its own; bump the tag to upgrade.
-    image: docker.io/getfoundathyon/keel-api:v0.11.0
+    image: docker.io/getfoundathyon/keel-api:v0.12.0
     restart: unless-stopped
     environment:
       DOKPLOY_URL: ${DOKPLOY_URL:?URL of your Dokploy, e.g. https://dokploy.example.com}
@@ -39,7 +39,7 @@ volumes:
 
 (The repo's file has the same keys with Spanish hint messages.)
 
-- **Pinned tag** (`:v0.11.0`), not `:latest`: a redeploy never changes version unless you decide to.
+- **Pinned tag** (`:v0.12.0`), not `:latest`: a redeploy never changes version unless you decide to.
 - `keel-data` is a **named volume**: the database (apps, scopes, CI tokens, history) survives redeploys and image upgrades.
 - `expose` opens port 3000 only inside the Docker network; outside access comes from the domain in step 3. Do not publish the port with `ports`.
 
@@ -134,7 +134,7 @@ Once:
 ## Upgrading keel
 
 1. Check the [releases](https://github.com/reitmas32/keel/releases).
-2. In the Dokploy compose, change the pinned tag: `docker.io/getfoundathyon/keel-api:v0.11.0` → the new one.
+2. In the Dokploy compose, change the pinned tag: `docker.io/getfoundathyon/keel-api:v0.12.0` → the new one.
 3. Press **Deploy**.
 
 keel migrates its database on start (SQLite or Postgres); the `keel-data` volume keeps everything. For example, v0.7.0 renamed the `scopes`/`services` tables to `apps`/`scopes` without losing deploys, locks, grants, audit entries or tokens.
