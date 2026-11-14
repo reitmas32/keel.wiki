@@ -4,7 +4,7 @@ English: [[Getting Started|Getting-Started]]
 
 keel hace versiones y deploys a [Dokploy](https://dokploy.com) desde la terminal, condicionados a que el CI de GitHub pase.
 
-- **Servidor keel** (self-hosted, una instancia por organización): API, admin y worker en una sola imagen, `docker.io/getfoundathyon/keel-api` (release actual **v0.10.0**). Encola cada deploy, espera a que la GitHub Action avise que el CI pasó y entonces despliega la imagen en Dokploy.
+- **Servidor keel** (self-hosted, una instancia por organización): API, admin y worker en una sola imagen, `docker.io/getfoundathyon/keel-api` (release actual **v0.11.0**). Encola cada deploy, espera a que la GitHub Action avise que el CI pasó y entonces despliega la imagen en Dokploy.
 - **CLI `keel`** (Rust, un solo binario para Linux, macOS y Windows): crea versiones (tags semver), pide deploys, los sigue y además opera Dokploy directamente con planes que aprueba una persona.
 
 ## Cómo funciona un deploy
